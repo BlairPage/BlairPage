@@ -1,4 +1,6 @@
-![Blair Page technology swag and stuffies](./SwagStuffies.png)
+<p align="center">
+  <img src="./BlairPageImages/SwagStuffies.png" alt="Blair Page technology swag and stuffies" width="100%">
+</p>
 
 # Blair Page | AI Product Management · Cloud Engineering · Digital Innovation
 
@@ -228,7 +230,7 @@ HTML5, CSS3 (custom properties, Grid, Flexbox and media queries), vanilla JavaSc
 
 - `index.html` — primary portfolio and interactive résumé.
 - `BlairPageImages/` — portfolio imagery and branding assets.
-- `SwagStuffies.png` — README image (repository root).
+- `BlairPageImages/SwagStuffies.png` — README image.
 - Supporting HTML pages — galleries, infographics, reports and interactive experiences.
 
 Open `index.html` locally or visit the live GitHub Pages site. External credentials, media and project links require internet access.
