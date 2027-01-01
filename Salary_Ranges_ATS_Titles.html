@@ -87,21 +87,21 @@ html body .top-bar .credential-header .bp-brand-lockup {
 <div class="hero">
 <p class="eyebrow">Portfolio-wide career intelligence · January 1, 2027</p>
 <h1>Salary Ranges &amp; ATS Titles</h1>
-<p>Find the highest attainable salary targets without needlessly shrinking the pool of strong-fit career titles and linked portfolio skills. National wage benchmarks, transparent evidence scores and occupational demand signals.</p>
+<p>MBA in AI Product Management (3.9 GPA) · AWS Certified Solutions Architect – Associate · MS in Artificial Intelligence (98% complete, as listed in portfolio) · 13+ years of cloud experience. Explore evidence-based career alignment, connected skills and researched upper salary benchmarks.</p>
 <nav class="jump-nav" aria-label="Dashboard sections"><a href="#filters">Target filters</a><a href="#thresholds">Salary thresholds</a><a href="#matrix">ATS × salary</a><a href="#titles">Ranked titles</a><a href="#skills">Skills by salary</a><a href="#portfolioEvidence">Portfolio evidence</a><a href="#degreeSalary">Degrees &amp; MBA</a><a href="#sources">Sources &amp; method</a></nav>
 </div>
 <main>
 <section class="panel" id="filters">
 <h2>Application target filters</h2>
-<p class="note">Start at ATS 95–100%. Set a salary floor, then compare retained title and linked skill coverage. Wage basis defaults to reported average annual wage, using title-specific market data where matched and BLS mean otherwise. Select BLS median for the original view. Hypothetical ATS improvements require new, verifiable evidence.</p>
+<p class="note">Default: current 90–100% modeled ATS alignment, all degree pathways and career families, and upper wage benchmarks from title-specific market data where matched or BLS P90 otherwise. Upper benchmarks indicate compensation potential, not expected offers. Select mean or BLS median for a more conservative comparison. Hypothetical ATS improvements require new, verifiable evidence.</p>
 <div class="controls">
 <label>Search title or linked skill<input id="query" placeholder="AWS, MySQL, Linux, cloud…"></label>
-<label>Minimum selected ATS<select id="minATS"><option>95</option><option>100</option><option>99</option><option>98</option><option>97</option><option>96</option><option>90</option><option>85</option><option>80</option><option>70</option><option>60</option><option value="0">All scores</option></select></label>
+<label>Minimum selected ATS<select id="minATS"><option>95</option><option>100</option><option>99</option><option>98</option><option>97</option><option>96</option><option selected>90</option><option>85</option><option>80</option><option>70</option><option>60</option><option value="0">All scores</option></select></label>
 <label>Salary floor (USD)<input id="floor" type="number" min="0" max="1000000" step="5000" value="0"></label>
-<label>Wage basis<select id="basis"><option value="mid">BLS median (P50)</option><option value="mean" selected>Average / mean annual wage</option><option value="low">Lower benchmark</option><option value="high">Upper / stretch benchmark</option></select></label>
+<label>Wage basis<select id="basis"><option value="mid">BLS median (P50)</option><option value="mean">Average / mean annual wage</option><option value="low">Lower benchmark</option><option value="high" selected>Upper / stretch benchmark</option></select></label>
 <label>Career family<select id="family"><option value="">All career families</option></select></label>
 <label>Rank by<select id="sort"><option value="priority">Balanced priority</option><option value="score">Highest ATS</option><option value="wage">Highest wage</option><option value="direct">Direct work fit</option><option value="growth">Growth outlook</option><option value="skills">Linked skills</option><option value="potential">Selected ATS scenario</option><option value="gain">Potential improvement (one step)</option></select></label>
-<label>ATS scenario<select id="scoreMode"><option value="current">Current evidence (actual)</option><option value="step">Conditional one-step upgrade</option><option value="existing">All existing proof validated as direct</option><option value="project">Applied project gap scenario</option><option value="max">Theoretical full direct evidence</option></select></label>
+<label>ATS scenario<select id="scoreMode"><option value="current" selected>Current portfolio evidence (modeled)</option><option value="step">Conditional one-step upgrade</option><option value="existing">All existing proof validated as direct</option><option value="project">Applied project gap scenario</option><option value="max">Theoretical full direct evidence</option></select></label>
 <label>Salary source<select id="sourceMode"><option value="market" selected>Title-market where available + BLS</option><option value="bls">BLS occupation only</option></select></label>
 <label>Degree pathway<select id="degreeFilter"><option value="">All pathways</option></select></label>
 </div>
@@ -111,7 +111,7 @@ html body .top-bar .credential-header .bp-brand-lockup {
 <div class="metric"><span>Matching titles</span><strong id="titleCount">—</strong><small id="titlePct">of 2,496 portfolio titles</small></div>
 <div class="metric"><span>Linked portfolio skills</span><strong id="skillCount">—</strong><small id="skillPct">of 3,525 inventoried skills</small></div>
 <div class="metric"><span>Highest selected wage benchmark</span><strong id="maxWage">—</strong><small id="maxWageSub">within matching titles</small></div>
-<div class="metric"><span>Broad coverage salary floor</span><strong id="coverageWage">—</strong><small id="coverageSub">retains at least 75% titles and linked skills</small></div>
+<div class="metric"><span>Broad-coverage wage benchmark</span><strong id="coverageWage">—</strong><small id="coverageSub">retains at least 75% titles and linked skills</small></div>
 </div>
 <section class="grid2" id="thresholds">
 <div class="panel"><h2>Highest salary frontier</h2><p class="note">Maximum floor preserving both the listed share of titles and unique linked skills across the current ATS, family, query and direct-work filters (before salary filtering). Tap a floor to apply it. In conditional ATS modes, coverage reflects the selected scenario, not current alignment.</p><div id="recommend" class="callout">Loading benchmark model…</div><div class="table-wrap"><table><thead><tr><th>Retain both</th><th class="num">Highest floor</th><th class="num">Titles</th><th class="num">Skills</th><th>Apply</th></tr></thead><tbody id="frontier"></tbody></table></div></div>
@@ -292,7 +292,7 @@ function degreeRoleDetail(r){
 }
 
 function update(){rolePage=skillPage=invPage=1;$('roleDetail').hidden=true;calculate()}
-function reset(){$('query').value='';$('minATS').value='95';$('floor').value='0';$('family').value='';$('basis').value='mean';$('sourceMode').value='market';$('scoreMode').value='current';$('degreeFilter').value='';$('sort').value='priority';$('excludeTrack').checked=true;$('directOnly').checked=false;linkedFilter=null;update()}
+function reset(){$('query').value='';$('minATS').value='90';$('floor').value='0';$('family').value='';$('basis').value='high';$('sourceMode').value='market';$('scoreMode').value='current';$('degreeFilter').value='';$('sort').value='priority';$('excludeTrack').checked=true;$('directOnly').checked=false;linkedFilter=null;update()}
 let timer;['query','floor'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(update,180)}));['minATS','basis','family','sort','excludeTrack','directOnly','sourceMode','scoreMode','degreeFilter'].forEach(id=>$(id).addEventListener('change',update));$('reset').onclick=reset;
 $('rolePrev').onclick=()=>{rolePage--;renderRoles()};$('roleNext').onclick=()=>{rolePage++;renderRoles()};$('roleFirst').onclick=()=>{rolePage=1;renderRoles()};$('skillPrev').onclick=()=>{skillPage--;renderSkills()};$('skillNext').onclick=()=>{skillPage++;renderSkills()};$('invPrev').onclick=()=>{invPage--;renderInventory()};$('invNext').onclick=()=>{invPage++;renderInventory()};$('clearSkill').onclick=()=>{linkedFilter=null;update()};$('skillQuery').oninput=()=>{invPage=1;renderInventory()};$('skillDomain').onchange=()=>{invPage=1;renderInventory()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.floor!==undefined){$('floor').value=b.dataset.floor;if(b.dataset.ats)$('minATS').value=b.dataset.ats;update()}else if(b.dataset.rank)detail(Number(b.dataset.rank));else if(b.dataset.family){$('family').value=b.dataset.family;update();$('filters').scrollIntoView({behavior:'smooth'})}else if(b.dataset.skill!==undefined){linkedFilter=Number(b.dataset.skill);update();$('titles').scrollIntoView({behavior:'smooth'})}else if(b.id==='closeDetail')$('roleDetail').hidden=true});
